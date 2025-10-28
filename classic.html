@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎉 สุขสันต์วันเกิด! 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffb6c1, #ff69b4, #ff1493);
+      font-family: 'Comic Sans MS', cursive;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 60px;
+      font-size: 3em;
+      text-shadow: 0 0 20px #fff, 0 0 40px #ff00de;
+      animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff, 0 0 20px #ff00de; }
+      to { text-shadow: 0 0 30px #fff, 0 0 60px #ff66ff; }
+    }
+
+    .message {
+      font-size: 1.5em;
+      margin: 30px auto;
+      width: 80%;
+      line-height: 1.5em;
+    }
+
+    /* บอลลูนลอยขึ้น */
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      width: 60px;
+      height: 80px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--color));
+      animation: float 10s infinite ease-in;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* เค้ก */
+    .cake {
+      margin: 100px auto 0;
+      width: 150px;
+      height: 100px;
+      background: #8b4513;
+      border-radius: 0 0 20px 20px;
+      position: relative;
+    }
+
+    .cake::before {
+      content: '';
+      position: absolute;
+      top: -30px;
+      left: 25px;
+      width: 100px;
+      height: 30px;
+      background: #ff69b4;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .candle {
+      position: absolute;
+      top: -50px;
+      left: 70px;
+      width: 10px;
+      height: 40px;
+      background: #fff;
+      border-radius: 3px;
+    }
+
+    .flame {
+      position: absolute;
+      top: -60px;
+      left: 72px;
+      width: 6px;
+      height: 15px;
+      background: radial-gradient(circle, #ff0, #f90, #f00);
+      border-radius: 50%;
+      animation: flicker 0.3s infinite alternate;
+    }
+
+    @keyframes flicker {
+      from { transform: scale(1); opacity: 1; }
+      to { transform: scale(1.2); opacity: 0.8; }
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎉 สุขสันต์วันเกิด! 🎂</h1>
+  <div class="message">
+    ขอให้ปีนี้เป็นปีที่เต็มไปด้วยความสุข รอยยิ้ม และสิ่งดี ๆ 🌈  
+    ขอให้สมหวังในทุกเรื่องที่ตั้งใจ ❤️  
+    จากใจ... เพื่อนคนหนึ่งที่อยากเห็นเธอยิ้มในวันนี้ 😊
+  </div>
+
+  <div class="cake">
+    <div class="candle"></div>
+    <div class="flame"></div>
+  </div>
+
+  <audio autoplay loop>
+    <source src="https://cdn.pixabay.com/audio/2021/08/04/audio_62d562b1f9.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const colors = ['#ff69b4', '#ffb6c1', '#ffa07a', '#ffff66', '#66ff99', '#66ccff'];
+    for (let i = 0; i < 20; i++) {
+      const balloon = document.createElement('div');
+      balloon.classList.add('balloon');
+      balloon.style.left = Math.random() * window.innerWidth + 'px';
+      balloon.style.animationDuration = 6 + Math.random() * 6 + 's';
+      balloon.style.setProperty('--color', colors[Math.floor(Math.random() * colors.length)]);
+      document.body.appendChild(balloon);
+    }
+  </script>
+
+</body>
+</html>
